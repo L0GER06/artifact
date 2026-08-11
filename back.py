@@ -4,7 +4,7 @@ import manage
 
 
 def gerar_artefatos(quantidade):
-    artefatos = manage.carregar_artefatos()
+    artefatos = manage.carregar_dados("artefatos")
 
     for _ in range(quantidade):
         print(f"Criando artefato {_ + 1}...")
@@ -41,7 +41,7 @@ def gerar_artefatos(quantidade):
         sub4 = rolls
 
         x = [sub1, sub2, sub3, sub4]  # type: ignore
-        artefatos = manage.carregar_artefatos()
+        artefatos = manage.carregar_dados("artefatos")
         if artefatos:
             id = len(artefatos) + 1
         else:
@@ -62,5 +62,5 @@ def gerar_artefatos(quantidade):
             }
         )  # type: ignore
 
-        manage.salvar_artefatos(artefatos)
+        manage.salvar_dados(artefatos, "artefatos")
         print(f"Artefato {_ + 1} criado...")
