@@ -64,3 +64,7 @@ def gerar_artefatos(quantidade):
 
         manage.salvar_dados(artefatos, "artefatos")
         print(f"Artefato {_ + 1} criado...")
+
+
+def montar_build_manual():
+    pass
