@@ -1,0 +1,14 @@
+{
+    "teste": {
+        "hp_base": 0,
+        "atk_base": 0,
+        "em_base": 0,
+        "def_base": 0,
+        "cd_base": 50,
+        "cr_base": 5,
+        "er_base": 100,
+        "bonus_atk": 0,
+        "bonus_hp": 0,
+        "bonus_def": 0
+    }
+}

@@ -2,9 +2,17 @@ from random import randint, choice, sample
 import config.config as config
 import manage
 
+import os
+import subprocess
+
+
+def limpar_terminal():
+    command = "cls" if os.name == "nt" else "clear"
+    subprocess.run(command, shell=True)
+
 
 def gerar_artefatos(quantidade):
-    artefatos = manage.carregar_dados("artefatos")
+    artefatos = manage.carregar_dados_artefato()
 
     for _ in range(quantidade):
         print(f"Criando artefato {_ + 1}...")
@@ -41,7 +49,7 @@ def gerar_artefatos(quantidade):
         sub4 = rolls
 
         x = [sub1, sub2, sub3, sub4]  # type: ignore
-        artefatos = manage.carregar_dados("artefatos")
+        artefatos = manage.carregar_dados_artefato()
         if artefatos:
             id = len(artefatos) + 1
         else:
@@ -62,9 +70,123 @@ def gerar_artefatos(quantidade):
             }
         )  # type: ignore
 
-        manage.salvar_dados(artefatos, "artefatos")
+        manage.salvar_dados_artefato(artefatos)
         print(f"Artefato {_ + 1} criado...")
 
 
 def montar_build_manual():
-    pass
+    # CARREGA CONFIGURACOES E ARTEFATOS
+
+    artefatos = manage.carregar_dados_artefato()
+    configs = manage.carregar_dados_configs()
+
+    # MOSTRA PERSONAGENS SE CONFIGS EXISTIR
+
+    while True:
+        limpar_terminal()
+        if configs:
+            print("PERSONAGENS ENCONSTRADOS:")
+            for _ in configs:
+                print(_)
+        else:
+            print("NENHUM PERSONAGEM ENCONTRADO")
+
+        # VALIDACAO DE PERSONAGEM EXISTENTE
+
+        personagem_nome = input("Digite o nome: ")
+
+        personagem_escolhido = None
+
+        if configs:
+            if personagem_nome in configs:
+                personagem_escolhido = configs[personagem_nome]
+
+                # STATUS BASES JA SALVOS
+
+                hp_base_recomendado = personagem_escolhido["hp_base"]
+                atk_base_recomendado = personagem_escolhido["atk_base"]
+                em_base_recomendado = personagem_escolhido["em_base"]
+                def_base_recomendado = personagem_escolhido["def_base"]
+                cd_base_recomendado = personagem_escolhido["cd_base"]
+                cr_base_recomendado = personagem_escolhido["cr_base"]
+                er_base_recomendado = personagem_escolhido["er_base"]
+
+                bonus_atk_recomendado = personagem_escolhido["bonus_atk"]
+                bonus_def_recomendado = personagem_escolhido["bonus_def"]
+                bonus_hp_recomendado = personagem_escolhido["bonus_hp"]
+
+            else:
+                hp_base_recomendado = 0
+                atk_base_recomendado = 0
+                em_base_recomendado = 0
+                def_base_recomendado = 0
+                cd_base_recomendado = 50
+                cr_base_recomendado = 5
+                er_base_recomendado = 100
+
+                bonus_atk_recomendado = 0
+                bonus_def_recomendado = 0
+                bonus_hp_recomendado = 0
+
+        else:
+            hp_base_recomendado = 0
+            atk_base_recomendado = 0
+            em_base_recomendado = 0
+            def_base_recomendado = 0
+            cd_base_recomendado = 50
+            cr_base_recomendado = 5
+            er_base_recomendado = 100
+
+            bonus_atk_recomendado = 0
+            bonus_def_recomendado = 0
+            bonus_hp_recomendado = 0
+
+        hp_base = input(f"Digite o hp base ({hp_base_recomendado}) ")
+        if not hp_base:
+            hp_base = hp_base_recomendado
+        atk_base = input(f"Digite o atk base ({atk_base_recomendado}) ")
+        if not atk_base:
+            atk_base = atk_base_recomendado
+        em_base = input(f"Digite o em base ({em_base_recomendado}) ")
+        if not em_base:
+            em_base = em_base_recomendado
+        def_base = input(f"Digite o def base ({def_base_recomendado}) ")
+        if not def_base:
+            def_base = def_base_recomendado
+        cd_base = input(f"Digite o cd base ({cd_base_recomendado}) ")
+        if not cd_base:
+            cd_base = cd_base_recomendado
+        cr_base = input(f"Digite o cr base ({cr_base_recomendado}) ")
+        if not cr_base:
+            cr_base = cr_base_recomendado
+        er_base = input(f"Digite o er base ({er_base_recomendado}) ")
+        if not er_base:
+            er_base = er_base_recomendado
+        bonus_def = input(f"Digite o bonus def ({bonus_def_recomendado}) ")
+        if not bonus_def:
+            bonus_def = bonus_def_recomendado
+        bonus_hp = input(f"Digite bonus hp ({bonus_hp_recomendado}) ")
+        if not bonus_hp:
+            bonus_hp = bonus_hp_recomendado
+        bonus_atk = input(f"Digite bonus atk ({bonus_atk_recomendado}) ")
+        if not bonus_atk:
+            bonus_atk = bonus_atk_recomendado
+
+        if not personagem_escolhido:
+            configs[personagem_nome] = {
+                "hp_base": hp_base,
+                "atk_base": atk_base,
+                "em_base": em_base,
+                "def_base": def_base,
+                "cd_base": cd_base,
+                "cr_base": cr_base,
+                "er_base": er_base,
+                "bonus_atk": bonus_atk,
+                "bonus_hp": bonus_hp,
+                "bonus_def": bonus_def,
+            }
+
+        manage.salvar_dados_configs(configs)
+
+
+montar_build_manual()
