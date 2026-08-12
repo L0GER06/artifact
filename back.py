@@ -1,6 +1,7 @@
 from random import randint, choice, sample
 import config.config as config
 import manage
+import utils
 
 import os
 import subprocess
@@ -85,11 +86,11 @@ def montar_build_manual():
     while True:
         limpar_terminal()
         if configs:
-            print("PERSONAGENS ENCONSTRADOS:")
+            utils.mostrar_titulo_decorativo("PERSONAGENS ENCONSTRADOS", 50)
             for _ in configs:
                 print(_)
         else:
-            print("NENHUM PERSONAGEM ENCONTRADO")
+            utils.mostrar_titulo_decorativo("NENHUM PERSONAGEM ENCONTRADO", 50)
 
         # VALIDACAO DE PERSONAGEM EXISTENTE
 
@@ -114,6 +115,10 @@ def montar_build_manual():
                 bonus_atk_recomendado = personagem_escolhido["bonus_atk"]
                 bonus_def_recomendado = personagem_escolhido["bonus_def"]
                 bonus_hp_recomendado = personagem_escolhido["bonus_hp"]
+
+                esc = input(
+                    "Deseja usar a config pre pronta do personagem?(s/n) "
+                )  # terminar depois
 
             else:
                 hp_base_recomendado = 0
@@ -141,50 +146,59 @@ def montar_build_manual():
             bonus_def_recomendado = 0
             bonus_hp_recomendado = 0
 
-        hp_base = input(f"Digite o hp base ({hp_base_recomendado}) ")
+        limpar_terminal()
+        utils.mostrar_titulo_decorativo("STATUS INICIAIS", 25)
+
+        hp_base = utils.validar_int(f"Digite o hp base ({hp_base_recomendado}) ")
         if not hp_base:
             hp_base = hp_base_recomendado
-        atk_base = input(f"Digite o atk base ({atk_base_recomendado}) ")
+        atk_base = utils.validar_int(f"Digite o atk base ({atk_base_recomendado}) ")
         if not atk_base:
             atk_base = atk_base_recomendado
-        em_base = input(f"Digite o em base ({em_base_recomendado}) ")
+        em_base = utils.validar_int(f"Digite o em base ({em_base_recomendado}) ")
         if not em_base:
             em_base = em_base_recomendado
-        def_base = input(f"Digite o def base ({def_base_recomendado}) ")
+        def_base = utils.validar_int(f"Digite o def base ({def_base_recomendado}) ")
         if not def_base:
             def_base = def_base_recomendado
-        cd_base = input(f"Digite o cd base ({cd_base_recomendado}) ")
+        cd_base = utils.validar_int(f"Digite o cd base ({cd_base_recomendado}) ")
         if not cd_base:
             cd_base = cd_base_recomendado
-        cr_base = input(f"Digite o cr base ({cr_base_recomendado}) ")
+
+        cr_base = utils.validar_int(f"Digite o cr base ({cr_base_recomendado}) ")
         if not cr_base:
             cr_base = cr_base_recomendado
-        er_base = input(f"Digite o er base ({er_base_recomendado}) ")
+        er_base = utils.validar_int(f"Digite o er base ({er_base_recomendado}) ")
         if not er_base:
             er_base = er_base_recomendado
-        bonus_def = input(f"Digite o bonus def ({bonus_def_recomendado}) ")
+
+        limpar_terminal()
+        utils.mostrar_titulo_decorativo("BONUS ARMA", 20)
+
+        bonus_def = utils.validar_int(f"Digite o bonus def ({bonus_def_recomendado}) ")
         if not bonus_def:
             bonus_def = bonus_def_recomendado
-        bonus_hp = input(f"Digite bonus hp ({bonus_hp_recomendado}) ")
+        bonus_hp = utils.validar_int(f"Digite bonus hp ({bonus_hp_recomendado}) ")
         if not bonus_hp:
             bonus_hp = bonus_hp_recomendado
-        bonus_atk = input(f"Digite bonus atk ({bonus_atk_recomendado}) ")
+        bonus_atk = utils.validar_int(f"Digite bonus atk ({bonus_atk_recomendado}) ")
         if not bonus_atk:
             bonus_atk = bonus_atk_recomendado
 
-        if not personagem_escolhido:
-            configs[personagem_nome] = {
-                "hp_base": hp_base,
-                "atk_base": atk_base,
-                "em_base": em_base,
-                "def_base": def_base,
-                "cd_base": cd_base,
-                "cr_base": cr_base,
-                "er_base": er_base,
-                "bonus_atk": bonus_atk,
-                "bonus_hp": bonus_hp,
-                "bonus_def": bonus_def,
-            }
+        utils.mostrar_titulo_decorativo("METAS", 15)
+
+        configs[personagem_nome] = {
+            "hp_base": hp_base,
+            "atk_base": atk_base,
+            "em_base": em_base,
+            "def_base": def_base,
+            "cd_base": cd_base,
+            "cr_base": cr_base,
+            "er_base": er_base,
+            "bonus_atk": bonus_atk,
+            "bonus_hp": bonus_hp,
+            "bonus_def": bonus_def,
+        }
 
         manage.salvar_dados_configs(configs)
 

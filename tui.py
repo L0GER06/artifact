@@ -54,4 +54,5 @@ def montar_build_menu():
 
 def montar_build_manual_menu():
     while True:
-        back.montar_build_manual()
+        limpar_terminal()
+        back.montar_build_manual

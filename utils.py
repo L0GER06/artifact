@@ -33,3 +33,22 @@ def create_dashboard(titulo, opcoes):
             continue
 
         return x
+
+
+def mostrar_titulo_decorativo(titulo, quantidade):
+    valor = len(titulo) * 3
+
+    print(f"{titulo:>{valor}}")
+
+
+def validar_int(x):
+    while True:
+        try:
+            y = input(x)
+            if not y:
+                return False
+            y = int(y)
+            return y
+        except ValueError:
+            print("Digite apenas numeros...")
+            continue
