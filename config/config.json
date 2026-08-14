@@ -1,5 +1,5 @@
 {
-    "teste": {
+    "asd": {
         "hp_base": 0,
         "atk_base": 0,
         "em_base": 0,
@@ -9,18 +9,13 @@
         "er_base": 100,
         "bonus_atk": 0,
         "bonus_hp": 0,
-        "bonus_def": 0
-    },
-    "neuv": {
-        "hp_base": "20000",
-        "atk_base": 0,
-        "em_base": "100",
-        "def_base": 0,
-        "cd_base": "88",
-        "cr_base": "5",
-        "er_base": 100,
-        "bonus_atk": 0,
-        "bonus_hp": "4000",
-        "bonus_def": 0
+        "bonus_def": 0,
+        "atk_meta": 0,
+        "hp_meta": 0,
+        "em_meta": 0,
+        "def_meta": 0,
+        "cr_meta": 5,
+        "cd_meta": 50,
+        "er_meta": 0
     }
 }

@@ -86,17 +86,18 @@ def montar_build_manual():
     while True:
         limpar_terminal()
         if configs:
-            utils.mostrar_titulo_decorativo("PERSONAGENS ENCONSTRADOS", 50)
+            utils.mostrar_titulo_decorativo("PERSONAGENS ENCONSTRADOS")
             for _ in configs:
                 print(_)
         else:
-            utils.mostrar_titulo_decorativo("NENHUM PERSONAGEM ENCONTRADO", 50)
+            utils.mostrar_titulo_decorativo("NENHUM PERSONAGEM ENCONTRADO")
 
         # VALIDACAO DE PERSONAGEM EXISTENTE
 
         personagem_nome = input("Digite o nome: ")
 
         personagem_escolhido = None
+        skip = False
 
         if configs:
             if personagem_nome in configs:
@@ -116,9 +117,19 @@ def montar_build_manual():
                 bonus_def_recomendado = personagem_escolhido["bonus_def"]
                 bonus_hp_recomendado = personagem_escolhido["bonus_hp"]
 
+                hp_meta = personagem_escolhido["hp_meta"]
+                atk_meta = personagem_escolhido["atk_meta"]
+                em_meta = personagem_escolhido["em_meta"]
+                def_meta = personagem_escolhido["def_meta"]
+                cd_meta = personagem_escolhido["cd_meta"]
+                cr_meta = personagem_escolhido["cr_meta"]
+                er_meta = personagem_escolhido["er_meta"]
+
                 esc = input(
                     "Deseja usar a config pre pronta do personagem?(s/n) "
                 )  # terminar depois
+                if esc == "s":
+                    skip = True
 
             else:
                 hp_base_recomendado = 0
@@ -133,7 +144,23 @@ def montar_build_manual():
                 bonus_def_recomendado = 0
                 bonus_hp_recomendado = 0
 
+                meta_hp = 0
+                meta_atk = 0
+                meta_em = 0
+                meta_er = 0
+                meta_def = 0
+                meta_cr = 5
+                meta_cd = 50
+
         else:
+            meta_hp = 0
+            meta_atk = 0
+            meta_em = 0
+            meta_er = 0
+            meta_def = 0
+            meta_cr = 5
+            meta_cd = 50
+
             hp_base_recomendado = 0
             atk_base_recomendado = 0
             em_base_recomendado = 0
@@ -145,60 +172,155 @@ def montar_build_manual():
             bonus_atk_recomendado = 0
             bonus_def_recomendado = 0
             bonus_hp_recomendado = 0
+        if not skip:
+            limpar_terminal()
+            utils.mostrar_titulo_decorativo("STATUS INICIAIS")
 
-        limpar_terminal()
-        utils.mostrar_titulo_decorativo("STATUS INICIAIS", 25)
+            hp_base = utils.validar_int(f"Digite o hp base ({hp_base_recomendado}) ")
+            if not hp_base:
+                hp_base = hp_base_recomendado
+            atk_base = utils.validar_int(f"Digite o atk base ({atk_base_recomendado}) ")
+            if not atk_base:
+                atk_base = atk_base_recomendado
+            em_base = utils.validar_int(f"Digite o em base ({em_base_recomendado}) ")
+            if not em_base:
+                em_base = em_base_recomendado
+            def_base = utils.validar_int(f"Digite o def base ({def_base_recomendado}) ")
+            if not def_base:
+                def_base = def_base_recomendado
+            cd_base = utils.validar_int(f"Digite o cd base ({cd_base_recomendado}) ")
+            if not cd_base:
+                cd_base = cd_base_recomendado
 
-        hp_base = utils.validar_int(f"Digite o hp base ({hp_base_recomendado}) ")
-        if not hp_base:
-            hp_base = hp_base_recomendado
-        atk_base = utils.validar_int(f"Digite o atk base ({atk_base_recomendado}) ")
-        if not atk_base:
-            atk_base = atk_base_recomendado
-        em_base = utils.validar_int(f"Digite o em base ({em_base_recomendado}) ")
-        if not em_base:
-            em_base = em_base_recomendado
-        def_base = utils.validar_int(f"Digite o def base ({def_base_recomendado}) ")
-        if not def_base:
-            def_base = def_base_recomendado
-        cd_base = utils.validar_int(f"Digite o cd base ({cd_base_recomendado}) ")
-        if not cd_base:
-            cd_base = cd_base_recomendado
+            cr_base = utils.validar_int(f"Digite o cr base ({cr_base_recomendado}) ")
+            if not cr_base:
+                cr_base = cr_base_recomendado
+            er_base = utils.validar_int(f"Digite o er base ({er_base_recomendado}) ")
+            if not er_base:
+                er_base = er_base_recomendado
 
-        cr_base = utils.validar_int(f"Digite o cr base ({cr_base_recomendado}) ")
-        if not cr_base:
-            cr_base = cr_base_recomendado
-        er_base = utils.validar_int(f"Digite o er base ({er_base_recomendado}) ")
-        if not er_base:
-            er_base = er_base_recomendado
+            limpar_terminal()
+            utils.mostrar_titulo_decorativo("BONUS ARMA")
 
-        limpar_terminal()
-        utils.mostrar_titulo_decorativo("BONUS ARMA", 20)
+            bonus_def = utils.validar_int(
+                f"Digite o bonus def ({bonus_def_recomendado}) "
+            )
+            if not bonus_def:
+                bonus_def = bonus_def_recomendado
+            bonus_hp = utils.validar_int(f"Digite bonus hp ({bonus_hp_recomendado}) ")
+            if not bonus_hp:
+                bonus_hp = bonus_hp_recomendado
+            bonus_atk = utils.validar_int(
+                f"Digite bonus atk ({bonus_atk_recomendado}) "
+            )
+            if not bonus_atk:
+                bonus_atk = bonus_atk_recomendado
 
-        bonus_def = utils.validar_int(f"Digite o bonus def ({bonus_def_recomendado}) ")
-        if not bonus_def:
-            bonus_def = bonus_def_recomendado
-        bonus_hp = utils.validar_int(f"Digite bonus hp ({bonus_hp_recomendado}) ")
-        if not bonus_hp:
-            bonus_hp = bonus_hp_recomendado
-        bonus_atk = utils.validar_int(f"Digite bonus atk ({bonus_atk_recomendado}) ")
-        if not bonus_atk:
-            bonus_atk = bonus_atk_recomendado
+            limpar_terminal()
+            utils.mostrar_titulo_decorativo("METAS")
 
-        utils.mostrar_titulo_decorativo("METAS", 15)
+            if personagem_escolhido:
+                hp_meta = utils.validar_int(
+                    f"Digite a meta de hp ({personagem_escolhido['hp_meta']}) "
+                )
+                if not hp_meta:
+                    hp_meta = personagem_escolhido["hp_meta"]
+                atk_meta = utils.validar_int(
+                    f"digite a meta de atk ({personagem_escolhido['atk_meta']}) "
+                )
+                if not atk_meta:
+                    atk_meta = personagem_escolhido["atk_meta"]
+                em_meta = utils.validar_int(
+                    f"digite a em meta ({personagem_escolhido['em_meta']}) "
+                )
+                if not em_meta:
+                    em_meta = personagem_escolhido["em_meta"]
+                def_meta = utils.validar_int(
+                    f"digite a def meta ({personagem_escolhido['def_meta']}) "
+                )
+                if not def_meta:
+                    def_meta = personagem_escolhido["def_meta"]
+                cd_meta = utils.validar_int(
+                    f"digite o cd meta ({personagem_escolhido['cd_meta']})"
+                )
+                if not cd_meta:
+                    cd_meta = personagem_escolhido["cd_meta"]
+                cr_meta = utils.validar_int(
+                    f"digite a meta de cr ({personagem_escolhido['cr_meta']}) "
+                )
+                if not cr_meta:
+                    cr_meta = personagem_escolhido["cr_meta"]
 
-        configs[personagem_nome] = {
-            "hp_base": hp_base,
-            "atk_base": atk_base,
-            "em_base": em_base,
-            "def_base": def_base,
-            "cd_base": cd_base,
-            "cr_base": cr_base,
-            "er_base": er_base,
-            "bonus_atk": bonus_atk,
-            "bonus_hp": bonus_hp,
-            "bonus_def": bonus_def,
-        }
+                er_meta = utils.validar_int(
+                    f"digite a meta de er ({personagem_escolhido['er_meta']}) "
+                )
+                if not er_meta:
+                    er_meta = personagem_escolhido["er_meta"]
+
+            else:
+                hp_meta = utils.validar_int(f"Digite a meta de hp ({meta_hp}) ")
+                if not hp_meta:
+                    hp_meta = meta_hp
+                atk_meta = utils.validar_int(f"digite a meta de atk ({meta_atk}) ")
+                if not atk_meta:
+                    atk_meta = meta_atk
+                em_meta = utils.validar_int(f"digite a em meta ({meta_em}) ")
+                if not em_meta:
+                    em_meta = meta_em
+                def_meta = utils.validar_int(f"digite a def meta ({meta_def}) ")
+                if not def_meta:
+                    def_meta = meta_def
+                cd_meta = utils.validar_int(f"digite o cd meta ({meta_cd})")
+                if not cd_meta:
+                    cd_meta = meta_cd
+                cr_meta = utils.validar_int(f"digite a meta de cr ({meta_cr}) ")
+                if not cr_meta:
+                    cr_meta = meta_cr
+
+                er_meta = utils.validar_int(f"digite a meta de er ({meta_er}) ")
+                if not er_meta:
+                    er_meta = meta_er
+
+            configs[personagem_nome] = {
+                "hp_base": hp_base,
+                "atk_base": atk_base,
+                "em_base": em_base,
+                "def_base": def_base,
+                "cd_base": cd_base,
+                "cr_base": cr_base,
+                "er_base": er_base,
+                "bonus_atk": bonus_atk,
+                "bonus_hp": bonus_hp,
+                "bonus_def": bonus_def,
+                "atk_meta": atk_meta,
+                "hp_meta": hp_meta,
+                "em_meta": em_meta,
+                "def_meta": def_meta,
+                "cr_meta": cr_meta,
+                "cd_meta": cd_meta,
+                "er_meta": er_meta,
+            }
+
+        else:
+            configs[personagem_nome] = {
+                "hp_base": hp_base_recomendado,
+                "atk_base": atk_base_recomendado,
+                "em_base": em_base_recomendado,
+                "def_base": def_base_recomendado,
+                "cd_base": cd_base_recomendado,
+                "cr_base": cr_base_recomendado,
+                "er_base": er_base_recomendado,
+                "bonus_atk": bonus_atk_recomendado,
+                "bonus_hp": bonus_hp_recomendado,
+                "bonus_def": bonus_def_recomendado,
+                "atk_meta": atk_meta,
+                "hp_meta": hp_meta,
+                "em_meta": em_meta,
+                "def_meta": def_meta,
+                "cr_meta": cr_meta,
+                "cd_meta": cd_meta,
+                "er_meta": er_meta,
+            }
 
         manage.salvar_dados_configs(configs)
 
